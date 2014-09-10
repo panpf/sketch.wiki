@@ -1,4 +1,3 @@
-##RequestOptions
 ReuqestOptions是一个属性集，用来定义属性模板，这样在使用的时候可以批量设置属性，提高开发效率。
 
 RequestOptions分为以下三种
@@ -8,7 +7,6 @@ RequestOptions分为以下三种
 
 他们之间的继承关系为DisplayOptions ``extends`` LoadOptions ``extends`` DownloadOptions，因此接下来我们就以DisplayOptions为例
 
-###Useage guide
 ####1.示例
 定义DisplayOptions
 ```java
