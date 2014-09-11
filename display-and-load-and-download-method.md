@@ -12,6 +12,48 @@ Spear除了有display()方法用来显示图片之外，还有load()用来加载
 
 下面是属性表
 
+<table>
+    <tr>
+        <th>属性</th><th>download</th><th>load</th><th>display</th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+    <tr>
+        <th></th><th></th><th></th><th></th>
+    </tr>
+</table>
+
 |属性                       |download   |load       |display    |
 |:-                         |:-         |:-         |:-         |
 | disableDiskCache          |``true``   |``true``   |``true``   |
