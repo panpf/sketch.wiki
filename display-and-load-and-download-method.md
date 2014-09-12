@@ -14,42 +14,42 @@ Spear除了有display()方法用来显示图片之外，还有load()用来加载
 
 <table>
     <tr>
-        <th>属性</th><th>download</th><th>load</th><th>display</th>
+        <th>属性</th> <th>download</th> <th>load</th> <th>display</th> <th>默认值</th>
     </tr>
     <tr>
-        <th>disableDiskCache</th><th>true</th><th>true</th><th>true</th>
+        <th>diskCache</th> <th>true</th> <th>true</th> <th>true</th> <th>true</th>
     </tr>
     <tr>
-        <th>diskCachePeriodOfValidity</th><th>true</th><th>true</th><th>true</th>
+        <th>diskCachePeriodOfValidity</th> <th>true</th> <th>true</th> <th>true</th> <th>0（永久有效）</th>
     </tr>
     <tr>
-        <th>maxsize</th><th>false</th><th>true</th><th>true</th>
+        <th>maxsize</th> <th>false</th> <th>true</th> <th>true</th> <th>设备屏幕尺寸的1.5倍</th>
     </tr>
     <tr>
-        <th>resize</th><th>false</th><th>true</th><th>true</th>
+        <th>resize</th> <th>false</th> <th>true</th> <th>true</th> <th>null</th>
     </tr>
     <tr>
-        <th>ImageProcessor</th><th>false</th><th>true</th><th>true</th>
+        <th>ImageProcessor</th> <th>false</th> <th>true</th> <th>true</th> <th>null</th>
     </tr>
     <tr>
-        <th>ScaleType</th><th>false</th><th>true</th><th>true</th>
+        <th>ScaleType</th> <th>false</th> <th>true</th> <th>true</th> <th>ScaleType.FIT_CENTER</th>
     </tr>
     <tr>
-        <th>memoryCache</th><th>false</th><th>false</th><th>true</th>
+        <th>memoryCache</th><th>false</th><th>false</th><th>true</th><th>true</th>
     </tr>
     <tr>
-        <th>ImageDisplayer</th><th>false</th><th>false</th><th>true</th>
+        <th>ImageDisplayer</th><th>false</th><th>false</th><th>true</th><th>DefaultImageDisplayer（无任何特效）</th>
     </tr>
     <tr>
-        <th>loadingDrawable</th><th>false</th><th>false</th><th>true</th>
+        <th>loadingDrawable</th><th>false</th><th>false</th><th>true</th><th>null</th>
     </tr>
     <tr>
-        <th>loadFailedDrawable</th><th>false</th><th>false</th><th>true</th>
+        <th>loadFailedDrawable</th><th>false</th><th>false</th><th>true</th><th>null</th>
     </tr>
     <tr>
-        <th>listener</th><th>true</th><th>true</th><th>true</th>
+        <th>listener</th><th>true</th><th>true</th><th>true</th><th>null</th>
     </tr>
     <tr>
-        <th>progressCallback</th><th>true</th><th>true</th><th>true</th>
+        <th>progressCallback</th><th>true</th><th>true</th><th>true</th><th>null</th>
     </tr>
 </table>
