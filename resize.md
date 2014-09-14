@@ -65,7 +65,7 @@ Spear.with(context).display(R.drawable.ic_launcher).resize(300, 300).fire();
 
 如果你对现有的resize计算规则不满意，那么你可以自定义resize计算规则
 
-Spear提供了ImageSizeCalculator接口来支持自定义rexsize计算规则
+Spear提供了ImageSizeCalculator接口来支持自定义resize计算规则
 
 首先你需要继承DefaultImageSizeCalculator类并重写calculateImageResize()方法
 
