@@ -5,6 +5,7 @@ ImageDecoder是专门用来解码Bitmap的，默认的实现是DefaultBitmapDeco
 然后调用Spear.with(context).setImageSizeCalculator(ImageSizeCalculator)方法设置
 ###自定义ImageDecoder
 自定义ImageDecoder有以下几点需要注意：
+
 1. 首先需要记录图片的原始尺寸以及inSampleSize并在解码成功之后调用DecodeListener.onDecodeSuccess(Bitmap, Point, int)传进去
 2. 你需要判断一下maxsize是否为null并作出不同的处理
 3. 在BitmapDecoder你要做的就是流程和BitmapFactory.Options的处理，真正解码时你需要调用DecodeListener.onDecode(BitmapFactory.Options)来解码
