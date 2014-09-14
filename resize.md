@@ -54,6 +54,7 @@ Spear.with(context).load(R.drawable.ic_launcher, new LoadListener(){...}).resize
 ```java
 Spear.with(context).display(R.drawable.ic_launcher).fire();
 ```
+这样的好处就是如果你的ImageView的宽高单位是dp，那么在不同dpi的设备上宽高就会有所不同，而Spear就会根据不同的宽高计算出不同的resize，然后就能处理成合适尺寸的图片，这样既在低dpi设备上保证了较少的内存消耗，又在高dpi设备上保证了较好的显示效果
 
 另外如果你想``强制修改resize``的话就需要在fire()之前调用resize()方法修改，例如：
 ```java
