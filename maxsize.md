@@ -57,7 +57,7 @@ Spear.with(context).display(R.drawable.ic_launcher).fire();
 ```
 这样的好处就是如果你的ImageView的宽高单位是dp，那么在不同dpi的设备上宽高就会有所不同，而Spear就会根据不同的宽高计算出不同的maxsize，然后就能读取出合适尺寸的图片，这样既在低dpi设备上保证了较少的内存消耗，又在高dpi设备上保证了较好的显示效果
 
-另外你想强制修改的话只需在fire()之前调用maxsize()方法修改即可，例如：
+另外你想``强制修改maxsize``的话只需在fire()之前调用maxsize()方法修改即可，例如：
 ```java
 Spear.with(context).display(R.drawable.ic_launcher).maxsize(300, 300).fire();
 ```
