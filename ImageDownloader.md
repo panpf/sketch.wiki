@@ -110,3 +110,5 @@ Spear.with(context).getImageDonwloader().setMaxRetryCount(2);
 6. 实现重试机制，并根据maxRetryCount决定重试次数
 
 详情请参考HttpClientImageDownloader
+
+自定义完成之后调用Spear.with(context).setImageDownloader(ImageDownloader)设置即可
