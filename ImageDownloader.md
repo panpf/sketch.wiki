@@ -108,6 +108,7 @@ Spear.with(context).getImageDonwloader().setMaxRetryCount(2);
 	}
     ```
 6. 实现重试机制，并根据maxRetryCount决定重试次数
+7. 在创建缓存文件之前要先调用request.getSpear().getDiskCache().applyForSpace(long)申请空间，当返回true的时候说明申请成功，才能继续
 
 详情请参考HttpClientImageDownloader
 
