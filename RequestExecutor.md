@@ -9,7 +9,7 @@ DefaultRequestExecutor包含三个线程池
 三种线程池的任务队列都是长度为20的有界队列，这样可以保证能够及时加载最新的任务。
 
 ###配置DefaultRequestExecutor
-你可以通过DefaultRequestExecutor的构造函数指定新的任务调度线程池、网络任务线程池、本地任务线程池，但你必须保证本地任务线程池和任务调度线程池核心线程数和最大线程数都是1，要不然会出一些意想不到的问题，而你可以改变的就是任务队列，你可以使用不同的任务队列来满足你的需求
+你可以通过DefaultRequestExecutor.Builder来创建DefaultRequestExecutor并通过其其它方法配置DefaultRequestExecutor。
 
 ###自定义RequestExecutor
 不建议深度自定义RequestExecutor，因为这里面关于任务调度分发这块有点复杂，稍有不慎可能就会出问题。
