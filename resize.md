@@ -7,26 +7,11 @@ resize用来精确修改图片的尺寸，以最大限度的节省内存
 我们要做一个显示图片缩略图的GridView，每行3个。那么每个Item中ImageView的宽高就是屏幕宽度除以3，假设是300x300。而我们所要加载的图片的尺寸可能是1000x500的，经maxsize限制后加载到内存中的图片的尺寸为500x250。而我们只需要一张300x300的，显然如果把500x250的图片直接放到ImageView上显示会浪费一部分内存，那么我们就可以设置resize为300x300，让ImageProcessor根据500x250的原图创建一张300x300的图片
 
 ###使用resize
-###缺省值
-在使用load()方法加载图片的时候resize的缺省值是null
-在使用display()方法加载图片的时候Spear会根据ImageView的固定宽高来计算resize，如下：
-```java
-public Builder(Spear spear, String uri, ImageView imageView) {
-    this.spear = spear;
-    this.uri = uri;
-    this.imageView = imageView;
+####缺省值
+>* 在使用load()方法加载图片的时候resize的缺省值是null
+>* 在使用display()方法加载图片的时候如果ImageView的宽高是固定的那么Spear会根据ImageView的固定宽高来计算resize
 
-    if(imageView != null){
-        ...
-
-        // 根据ImageView的宽高计算resize
-        this.resize = spear.getImageSizeCalculator().calculateImageResize(imageView);
-
-        ...
-    }
-}
-```
-另外在调用options()方法批量设置属性的时候如果通过ImageView没有计算出resize就用options的resize如下：
+另外在调用display()后再调用options()方法批量设置属性的时候如果通过ImageView没有计算出resize的话就用options的resize，否则就不考虑RequestOptions中的resize
 
 ####使用
 在使用load()方法加载图片的时候由于默认值是null，所以需要你手动指定resize，例如：
