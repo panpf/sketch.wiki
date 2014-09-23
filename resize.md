@@ -26,23 +26,7 @@ public Builder(Spear spear, String uri, ImageView imageView) {
     }
 }
 ```
-另外在调用options()方法批量设置属性的时候会比较options的resize和已有的resize，规则是谁小用谁，如下：
-```java
-public Builder options(DisplayOptions options){
-    if(options == null){
-        return null;
-    }
-
-    ...
-    
-    if(this.resize == null || (options.getResize() != null && spear.getImageSizeCalculator().compareResize(options.getResize(), this.resize) < 0)){
-        this.resize = options.getResize();
-    }
-    ...
-
-    return this;
-}
-```
+另外在调用options()方法批量设置属性的时候如果通过ImageView没有计算出resize就用options的resize如下：
 
 ####使用
 在使用load()方法加载图片的时候由于默认值是null，所以需要你手动指定resize，例如：
@@ -60,6 +44,8 @@ Spear.with(context).display(R.drawable.ic_launcher).fire();
 ```java
 Spear.with(context).display(R.drawable.ic_launcher).resize(300, 300).fire();
 ```
+
+**另外当原图尺寸小于resize时，重新计算resize，原则就是保证新的resize小于原图尺寸并且宽高比同旧的resiz一样。例如原图宽高是300x225，resize宽高是400x400，那么之前的结果就是resize还是400x400，最终图片是300x225，而现在的结果是调整resize为255x255，最终图片是225x225**
 
 ###自定义resize计算规则
 
