@@ -7,8 +7,7 @@ RequestOptions分为以下三种
 
 他们之间的继承关系为DisplayOptions ``extends`` LoadOptions ``extends`` DownloadOptions，因此接下来我们就以DisplayOptions为例
 
-####1.示例
-定义DisplayOptions
+####1.定义DisplayOptions
 ```java
 DisplayOptions displayOptions = new DisplayOptions(getBaseContext())
     .loadingDrawable(R.drawable.image_loading)    // 设置正在加载的时候显示的图片
@@ -23,7 +22,20 @@ DisplayOptions displayOptions = new DisplayOptions(getBaseContext())
     .scaleType(ImageView.ScaleType.FIT_START);   // 设置图片显示模式，在使用ImageProcessor处理图片的时候会用到此参数，默认为ImageView的ScaleType
 ```
 
-使用DisplayOptions：
+**默认配置**
+
+DownloadOptions的默认配置是：
+>* 开启硬盘缓存
+>* 磁盘缓存永久有效
+
+LoadOptions除继承自DownloadOptions之外的默认配置是：
+>* Maxsize为当前设备屏幕的1.5倍
+
+DisplayOptions除继承自LoadOptions之外的默认配置是：
+>* 开启内存缓存
+>* ImageDisplayer为DefaultImageDisplayer（无任何动画效果）
+
+####2.使用DisplayOptions：
 ```java
 String uri = "http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg";
 Spear.with(context).display(uri, imageView).options(displayOptions).fire();
@@ -36,19 +48,11 @@ spearImageView.setDisplayOptions(displayOptions);
 spearImageView.setImageByUri("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
 ```
 
-####2.默认配置
-DownloadOptions的默认配置是：
->* 开启硬盘缓存
->* 磁盘缓存永久有效
+**注意：**
 
-LoadOptions除继承自DownloadOptions之外的默认配置是：
->* Maxsize为当前设备屏幕的1.5倍
+在使用display()方法显示图片的时候调用options()方法设置RequestOptions同load()方法有些不一样，因为在使用display()方法显示图片的时候会先根据ImageView的宽高计算出maxsize和resize，这时候你再调用options()方法应用RequestOptions里的maxsize和resize的话会有一个冲突，就是到底用通过ImageView计算出来的maxsize和resize还是用RequestOptions的maxsize和resize，那么在display()方法中解决maxsize冲突的办法就是通过ImageSizeCalculator.compareMaxsize()方法比较看谁比较小，谁小用谁。而解决reszie冲突的办法就是只要通过ImageView计算出来的resize不为null就不再考虑RequestOptions的resize
 
-DisplayOptions除继承自LoadOptions之外的默认配置是：
->* 开启内存缓存
->* ImageDisplayer为DefaultImageDisplayer（无任何动画效果）
-
-####4.管理多个RequestOptions
+####3.管理多个RequestOptions
 当你有多个RequestOptions的时候你要怎么去管理并方便的使用呢？
 
 最简单的办法就是你用一个静态的全局可访问的Map来保存，然后在用的时候从Map中。
