@@ -1,7 +1,8 @@
 Spear提供了SpearImageView来代替ImageView，使用SpearImageView有以下好处：
 
 >* 使用setImageBy**系列方法显示图片更方便；
->* 在onDetachedFromWindow的时候主动释放图片。
+>* 在onDetachedFromWindow的时候主动释放图片;
+>* 当你调用Separ.setDebugMode(true)开启了调试模式的时候，SpearImageView会在左上角显示一个三角形色块标示当前是从哪里加载的，绿色表示是从内存缓存中加载的；黄色表示是从本地加载的（含本地图片和本地缓存图片）；红色表示是从网络读取的
 
 ``总之强烈建议使用SpearImageView``
 
