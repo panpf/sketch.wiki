@@ -29,7 +29,7 @@ spearImageView.setImageByFile(new File("/mnt/sfs.png"));
 ```java
 SpearImageView spearImageView = ...;
 Uri uri = ...;
-spearImageView.setImageByUri("content://media/external/audio/albumart/13");
+spearImageView.setImageByContent("content://media/external/audio/albumart/13");
 ```
 or
 ```java
