@@ -46,7 +46,7 @@ spearImageView.setImageByUri("drawable://"+R.drawable.ic_launcher);
 or
 ```java
 SpearImageView spearImageView = ...;
-spearImageView.setImageByDrawable(R.drawable.ic_launcher);
+spearImageView.setImageByResource(R.drawable.ic_launcher);
 ```
         
 **Image from assets**
@@ -107,7 +107,7 @@ spearImageView.setDisplayListener(new DisplayListener() {
 
     }
 });
-spearImageView.setProgressCallback(new ProgressCallback() {
+spearImageView.setProgressListener(new ProgressListener() {
     @Override
     public void onUpdateProgress(long totalLength, long completedLength) {
 
