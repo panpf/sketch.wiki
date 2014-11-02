@@ -109,7 +109,7 @@ spearImageView.setDisplayListener(new DisplayListener() {
 });
 spearImageView.setProgressListener(new ProgressListener() {
     @Override
-    public void onUpdateProgress(long totalLength, long completedLength) {
+    public void onUpdateProgress(int totalLength, int completedLength) {
 
     }
 });
