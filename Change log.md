@@ -3,6 +3,7 @@
 >* ``修复``. 取消了在onDetachedFromWindow()方法中执行setImageDrawable(null)将图片设置为空白的功能，事实证明这样做会在RecyclerView中导致图片显示空白
 >* ``修复``. 取消了在onDetachedFromWindow()方法中主动取消请求的功能，事实证明这样做在RecyclerView中会出现错误取消，导致图片显示异常的BUG
 >* ``修复``. 修复使用SpearImageView时，没有设置DisplayOptions导致的崩溃问题
+>* ``修复``. 取消了在setImageByUri()方法中的过滤请求功能，因为这里只能根据URI过滤。例如：同一个URI在同一个SpearImageView上调用setImageByUri()方法显示了两次，但是这两次显示的时候SpearImageView的宽高是不一样的，结果就是第一次的显示请求继续执行，第二次的显示请求被拒绝了。现在去掉过滤功能后统一都交给了Spear处理，结果会是第一次的显示请求被取消，第二次的显示请求继续执行。
 
 由于在RecyclerView中View的生命周期不同于ListView，导致了之前在SpearImageView的onDetachedFromWindow()方法中做的操作引起了一些BUG，现已全部去掉。其实之前这么做只是图个心里安慰，完全就是画蛇添足。现在去掉之后也不会对图片的显示有任何的不良影响，大可放心使用。
 
