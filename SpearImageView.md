@@ -104,10 +104,10 @@ spearImageView.setImageByUri("file:///mnt/sfs.png");
 spearImageView.setImageByFile(new File("/mnt/sfs.png"));
         
 // from content provider
-spearImageView.setImageByContent("content://media/external/audio/albumart/13");
+spearImageView.setImageByUri("content://media/external/audio/albumart/13");
 // or
 Uri uri = ...;
-spearImageView.setImageByUri(uri);
+spearImageView.setImageByContent(uri);
         
 // from drawable resource
 spearImageView.setImageByUri("drawable://"+R.drawable.ic_launcher);
