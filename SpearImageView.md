@@ -1,4 +1,5 @@
 SpearImageView是用来代替ImageView的
+
 **如果你的APP需要兼容Android2.3及以下，那么你必须要使用SpearImageView才能保证顺利回收Bitmap**
 
 SpearImageView有以下特点：
@@ -119,7 +120,7 @@ or
 spearImageView.setImageByAssets("test.png");
 ```
 
-#####使用公用DisplayOptions的时候单独设置个别参数
+#####使用共用DisplayOptions的时候单独设置个别参数
 如果你的DisplayOptions是多个SpearImageView共用的，你在调用setDisplayOptions(DisplayOptions)设置了DisplayOptions后还想修改个别参数，但又不想影响共用的DisplayOptions。那么这时候你可以通过Spear.with(context).display(uri, spearImageView).fire()方式来设置uri，这样一来你就可以在fire()方法之前设置一些参数，这样便可方便的解决此问题，例如：
 ```java
 DisplayOptions displayOptions = ...;
