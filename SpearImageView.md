@@ -11,18 +11,40 @@ SpearImageView有以下特点：
 
 `总之强烈建议使用SpearImageView`
 
-###使用SpearImageView显示图片
+####1. 拿到SpearImageView
 ```java
 SpearImageView spearImageView = ...;
 ```
 
-####设置显示选项
+####2. 设置相关参数
 ```java
-DisplayOptions displayOptions = ...;
+DisplayOptions displayOptions = new DisplayOptions(context);
+// 设置正在加载的时候显示的图片
+displayOptions.loadingDrawable(R.drawable.image_loading)
+    // 设置当加载失败的时候显示的图片
+    .loadFailDrawable(R.drawable.image_load_fail)
+    // 禁用磁盘缓存
+    .disableDiskCache()
+    // 禁用内存缓存
+    .disableMemoryCache()
+    // 设置磁盘缓存有效期为60秒
+    .diskCacheTimeout(60 * 1000)
+    // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认为当前屏幕的1.5倍
+    .maxsize(1000, 800)
+    // 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪
+    .resize(300, 300)
+    // 使用ImageView的layout size裁剪图片
+    .resizeByImageViewLayoutSize()
+    // 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片，如果你使用了OriginalFadeInImageDisplayer那么就会自动开启resizeByImageViewLayoutSize()
+    .displayer(new OriginalFadeInImageDisplayer())
+    // 设置图片处理器
+    .processor(new CircleImageProcessor())
+    // 设置图片显示模式，在使用ImageProcessor处理图片的时候会用到此参数，默认为ImageView的ScaleType
+    .scaleType(ImageView.ScaleType.FIT_START);
 spearImageView.setDisplayOptions(displayOptions);
 ```
 
-####监听过程
+####3. 监听过程
 ```java
 spearImageView.setDisplayListener(new DisplayListener() {
     @Override
@@ -47,7 +69,7 @@ spearImageView.setDisplayListener(new DisplayListener() {
 });
 ```
 
-####监听进度
+####4. 监听进度
 ```java
 spearImageView.setProgressListener(new ProgressListener() {
     @Override
@@ -64,7 +86,7 @@ spearImageView.setEnableShowProgress(true);
 ```
 使用此功能的好处是你无需在SpearImageView的上面再放一个ProgressBar，可减少View对象的数量，特别是对于有多张图片的时候，效果十分明显。
 
-####显示点击涟漪效果
+####5. 显示点击涟漪效果
 SpearImageView支持点击的时候在图片上面显示涟漪效果
 ```java
 // 你需要先开启点击事件
@@ -81,7 +103,7 @@ spearImageView.setEnableClickRipple(true);
 // 默认涟漪效果的颜色是黑色半透明，你还可以通过setClickRipple(int)方法来修改涟漪效果的颜色
 ```
 
-####开启调试模式
+####6. 开启调试模式
 SpearImageView还支持调试模式
 ```
 spearImageView.setDebugMode(true);
@@ -93,7 +115,7 @@ spearImageView.setDebugMode(true);
 
 ![sample](https://github.com/xiaopansky/Spear/raw/master/docs/sample_debug_mode.jpeg)
 
-####最后设置图片uri
+####5. 最后设置图片uri
 ```java
 // from http or https
 spearImageView.setImageByUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
