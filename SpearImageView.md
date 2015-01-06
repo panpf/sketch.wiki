@@ -39,7 +39,7 @@ displayOptions.loadingDrawable(R.drawable.image_loading)
     .displayer(new OriginalFadeInImageDisplayer())
     // 设置图片处理器
     .processor(new CircleImageProcessor())
-    // 设置图片显示模式，在使用ImageProcessor处理图片的时候会用到此参数，默认为ImageView的ScaleType
+    // 设置图片显示模式，在使用ImageProcessor创建新图片的时候会用到此参数，默认为ImageView的ScaleType
     .scaleType(ImageView.ScaleType.FIT_START);
 spearImageView.setDisplayOptions(displayOptions);
 ```
