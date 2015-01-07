@@ -19,43 +19,14 @@ BitmapFactory提供了一个Options来配置读取图片的相关选项，其中
 
 ###使用maxsize
 ####缺省值
-在使用load()方法加载图片的时候maxsize的缺省值是当前设备屏幕的1.5倍，如下：
-```java
-public Builder(Spear spear, String uri) {
-    this.spear = spear;
-    this.uri = uri;
-    DisplayMetrics displayMetrics = spear.getContext().getResources().getDisplayMetrics();
-    this.maxsize = new ImageSize((int) (displayMetrics.widthPixels*1.5f), (int) (displayMetrics.heightPixels*1.5f));
-}
-```
-在使用display()方法显示图片的时候Spear就会先根据ImageView的固定宽高和最大宽高来计算maxsize，如果这两个条件都不满足就会使用当前屏幕宽高的1.5倍来作为maxsize，如下：
-```java
-public Builder(Spear spear, String uri, ImageView imageView) {
-    this.spear = spear;
-    this.uri = uri;
-    this.imageView = imageView;
-
-    if(imageView != null){
-        // 根据ImageView的宽高计算maxsize
-        this.maxsize = spear.getImageSizeCalculator().calculateImageMaxsize(imageView);
-
-        // 如果根据ImageView没有计算出合适的maxsize，就以当前设备屏幕的1.5倍作为maxsize
-        if(this.maxsize == null){
-            DisplayMetrics displayMetrics = spear.getContext().getResources().getDisplayMetrics();
-            this.maxsize = new ImageSize((int) (displayMetrics.widthPixels*1.5f), (int) (displayMetrics.heightPixels*1.5f));
-        }
-
-        ...
-    }
-}
-```
+>* 在使用load()方法加载图片的时候maxsize的缺省值是当前设备屏幕的1.5倍
+>* 在使用display()方法显示图片的时候Spear会先根据ImageView的固定宽高或最大宽高来计算maxsize，如果这两个条件都不满足就会使用当前屏幕宽高的1.5倍来作为maxsize。这样的好处就是如果你的ImageView的宽高单位是dp，那么在不同dpi的设备上宽高就会有所不同，而Spear就会根据不同的宽高计算出不同的maxsize，然后就能读取出合适尺寸的图片，这样既在低dpi设备上保证了较少的内存消耗，又在高dpi设备上保证了较好的显示效果
 
 ####使用
 因此不管是使用load()还是display()你不需要主动设置maxsize，Spear会自动帮你搞定，例如：
 ```java
 Spear.with(context).display(R.drawable.ic_launcher).fire();
 ```
-这样的好处就是如果你的ImageView的宽高单位是dp，那么在不同dpi的设备上宽高就会有所不同，而Spear就会根据不同的宽高计算出不同的maxsize，然后就能读取出合适尺寸的图片，这样既在低dpi设备上保证了较少的内存消耗，又在高dpi设备上保证了较好的显示效果
 
 另外你想``强制修改maxsize``的话只需在fire()之前调用maxsize()方法修改即可，例如：
 ```java
@@ -69,4 +40,4 @@ Spear提供了ImageSizeCalculator接口来支持自定义maxsize计算规则
 
 首先你需要继承DefaultImageSizeCalculator类并重写calculateImageMaxsize()方法
 
-然后调用Spear.setImageSizeCalculator(ImageSizeCalculator)方法来设置使用你自定义的ImageSizeCalculator即可
+然后调用Spear.with(context).getConfiguration().setImageSizeCalculator(ImageSizeCalculator)方法来设置使用你自定义的ImageSizeCalculator即可
