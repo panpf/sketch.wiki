@@ -1,36 +1,29 @@
 ###用途
-resize用来精确修改图片的尺寸，以最大限度的节省内存
+resize用来裁剪图片，以最大限度的节省内存
 
 ###举例
 我们知道使用maxsize可以加载合适尺寸的图片到内存中，那么有的时候我们可能还需要更加精确的尺寸，例如如下需求：
 
-我们要做一个显示图片缩略图的GridView，每行3个。那么每个Item中ImageView的宽高就是屏幕宽度除以3，假设是300x300。而我们所要加载的图片的尺寸可能是1000x500的，经maxsize限制后加载到内存中的图片的尺寸为500x250。而我们只需要一张300x300的，显然如果把500x250的图片直接放到ImageView上显示会浪费一部分内存，那么我们就可以设置resize为300x300，让ImageProcessor根据500x250的原图创建一张300x300的图片
-
-###使用resize
-####缺省值
->* 在使用load()方法加载图片的时候resize的缺省值是null
->* 在使用display()方法加载图片的时候如果ImageView的宽高是固定的那么Spear会根据ImageView的固定宽高来计算resize
-
-另外在调用display()后再调用options()方法批量设置属性的时候如果通过ImageView没有计算出resize的话就用options的resize，否则就不考虑RequestOptions中的resize
+我们要做一个显示图片缩略图的GridView，每行3个。那么每个Item中ImageView的宽高就是屏幕宽度除以3，假设是300x300。而我们所要加载的图片的尺寸可能是1000x500的，经maxsize限制后加载到内存中的图片的尺寸为500x250。而我们只需要一张300x300的，显然如果把500x250的图片直接放到ImageView上显示会浪费一部分内存，那么我们就可以设置resize为300x300，Spear最终就会一张250x250的图片
 
 ####使用
-在使用load()方法加载图片的时候由于默认值是null，所以需要你手动指定resize，例如：
+在使用load()方法加载图片的时候由于默认值是null，所以需要你指定resize，例如：
 ```java
 Spear.with(context).load(R.drawable.ic_launcher, new LoadListener(){...}).resize(300, 300).fire();
 ```
 
-在使用display()方法显示图片的时候由于Spear会根据ImageView的固定宽高来计算resize，因此就不需要手动指定resize了，例如：
-```java
-Spear.with(context).display(R.drawable.ic_launcher).fire();
-```
-这样的好处就是如果你的ImageView的宽高单位是dp，那么在不同dpi的设备上宽高就会有所不同，而Spear就会根据不同的宽高计算出不同的resize，然后就能处理成合适尺寸的图片，这样既在低dpi设备上保证了较少的内存消耗，又在高dpi设备上保证了较好的显示效果
-
-另外如果你想``强制修改resize``的话就需要在fire()之前调用resize()方法修改，例如：
+在使用display()方法显示图片的时候也需要你指定resize，例如：
 ```java
 Spear.with(context).display(R.drawable.ic_launcher).resize(300, 300).fire();
 ```
+你也可以使用resizeByImageViewLayoutSize()方法让Spear用ImageView的layout size来作为resize，例如：
+```java
+Spear.with(context).display(R.drawable.ic_launcher).resizeByImageViewLayoutSize().fire();
+```
 
-**另外当原图尺寸小于resize时，重新计算resize，原则就是保证新的resize小于原图尺寸并且宽高比同旧的resiz一样。例如原图宽高是300x225，resize宽高是400x400，那么之前的结果就是resize还是400x400，最终图片是300x225，而现在的结果是调整resize为255x255，最终图片是225x225**
+注意：
+>* 当原图尺寸的宽或高小于resize时，就会重新计算resize。原则就是保证新的resize小于等于原图尺寸并且比例同旧的resiz一样。例如原图宽高是500x250，resize是300x300，很现实250<300，那么调整后的resize就是250x250
+>* 当你使用TransitionImageDisplayer作为displayer的时候会默认开启resizeByImageViewLayoutSize功能，因为不开启resizeByImageViewLayoutSize的话图片最终就会显示变形
 
 ###自定义resize计算规则
 
@@ -40,4 +33,4 @@ Spear提供了ImageSizeCalculator接口来支持自定义resize计算规则
 
 首先你需要继承DefaultImageSizeCalculator类并重写calculateImageResize()方法
 
-然后调用Spear.setImageSizeCalculator(ImageSizeCalculator)方法来设置使用你自定义的ImageSizeCalculator即可
+最后调用Spear.with(context).getConfiguration().setImageSizeCalculator(ImageSizeCalculator)方法来设置即可
