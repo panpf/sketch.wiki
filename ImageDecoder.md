@@ -5,7 +5,7 @@ DefaultImageDecoder在遇见1x1的图片时会当做错误处理
 
 ###自定义inSampleSize计算规则
 首先你需要继承DefaultImageSizeCalculator，并重写calculateInSampleSize(int, int, int, int)方法，
-然后调用Spear.with(context).setImageSizeCalculator(ImageSizeCalculator)方法设置
+然后调用Spear.with(context).getConfiguration().setImageSizeCalculator(ImageSizeCalculator)方法设置
 ###自定义ImageDecoder
 自定义ImageDecoder有以下几点需要注意：
 
