@@ -94,20 +94,20 @@ display()与load()、download()的区别
 
 下面是属性表（'-'代表不支持）
 
-|属性|download|load|display|
+|属性|download()|load()|display()|
 |:--|:--|:--|:--|
 |enableDiskCache|true|true|true|
-|diskCacheTimeout|0（永久有效）|0（永久有效）|0（永久有效）|
-|maxsize|-|设备屏幕尺寸的1.5倍|结合ImageView的layout size来计算|
+|diskCacheTimeout|0|0|0|
+|maxsize|-|屏幕的1.5倍|ImageView的layout size 或屏幕的1.5倍|
 |resize|-|null|null|
 |imageProcessor|-|null|null|
-|scaleType|-|ScaleType.FIT_CENTER|ScaleType.FIT_CENTER|
+|scaleType|-|FIT_CENTER|FIT_CENTER|
 |enableMemoryCache|-|-|true|
-|imageDisplayer|-|-|DefaultImageDisplayer（无任何特效）|
+|imageDisplayer|-|-|DefaultImageDisplayer|
 |loadingDrawable|-|-|null|
-|loadFailedDrawable|-|-|null|
-|listener|null（DownloadListener，在``非主线程``回调）|null（LoadListener，在``非主线程``回调）|null（DisplayListener，在``主线程``回调）|
-|progressListener|null（在``非主线程``回调）|null（在``非主线程``回调）|null（在``主线程``回调）|
+|loadFailDrawable|-|-|null|
+|listener|null|null|null|
+|progressListener|null|null|null|
 
 
 ####你可能还感兴趣的功能：
