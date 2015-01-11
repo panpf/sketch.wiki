@@ -9,7 +9,7 @@ Spear is an image loader for Android, the purpose is to help the developers to r
 >* ``异步加载`` 采用线程池来处理每一个请求，并且网络加载和本地加载会放在不同的线程池中执行，保证不会因为网络加载而堵塞本地加载。
 >* ``缓存支持`` 采用Lru算法在本地和内存中缓存图片，本地缓存可设置最大容量、保留容量以及有效期。
 >* ``支持ViewHolder`` 即使你在ListView中使用了ViewHolder也依然可以使用ImageLoader来加载图片，并且图片显示绝对不会混乱。
->* ``SpearImageView`` SpearImageView继承自ImageView，只需调用setImageBy***系列方法即可显示各种图片，如果你的APP要兼容Android2.3及以下版本，那么你必须使用SpearImageView才能保证Bitmap被顺利回收。
+>* ``SpearImageView`` SpearImageView继承自ImageView，只需调用setImageFrom***系列方法即可显示各种图片，如果你的APP要兼容Android2.3及以下版本，那么你必须使用SpearImageView才能保证Bitmap被顺利回收。
 >* ``重复下载过滤`` 如果两个请求的图片地址一样的话，第二个就会等待，一直到第一个下载成功后才会继续处理。
 >* ``即时取消无用请求`` ImageView在onDetachedFromWindow或被重复利用的时候会及时取消之前的请求。
 >* ``支持进度回调`` 通过progressListener()方法即可设置并开启进度回调。
@@ -42,28 +42,28 @@ Spear is an image loader for Android, the purpose is to help the developers to r
 SpearImageView contentSpearImageView = ...;
 
 // from http or https
-spearImageView.setImageByUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
+spearImageView.setImageFromUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
 
 // from local file
-spearImageView.setImageByUri("file:///mnt/sfs.png");
+spearImageView.setImageFromUri("file:///mnt/sfs.png");
 // or
-spearImageView.setImageByFile(new File("/mnt/sfs.png"));
+spearImageView.setImageFromFile(new File("/mnt/sfs.png"));
         
 // from content provider
-spearImageView.setImageByUri("content://media/external/audio/albumart/13");
+spearImageView.setImageFromUri("content://media/external/audio/albumart/13");
 // or
 Uri uri = ...;
-spearImageView.setImageByContent(uri);
+spearImageView.setImageFromContent(uri);
         
 // from drawable resource
-spearImageView.setImageByUri("drawable://"+R.drawable.ic_launcher);
+spearImageView.setImageFromUri("drawable://"+R.drawable.ic_launcher);
 // or
-spearImageView.setImageByResource(R.drawable.ic_launcher);
+spearImageView.setImageFromResource(R.drawable.ic_launcher);
         
 // from assets
-spearImageView.setImageByUri("assets://test.png");
+spearImageView.setImageFromUri("assets://test.png");
 // or
-spearImageView.setImageByAssets("test.png");
+spearImageView.setImageFromAssets("test.png");
 ```
 
 [点击查看详细使用说明](https://github.com/xiaopansky/Spear/wiki/SpearImageView)
@@ -135,11 +135,12 @@ display()与load()、download()的区别
 ###1.3.0
 **SpearImageView**
 >* ``修复``. 兼容RecyclerView，因为在RecyclerView中View的生命周期略有变化，导致图片显示异常，现已修复
->* ``修复``. 取消了在setImageByUri()方法中的过滤请求功能，因为这里只能根据URI过滤。例如：同一个URI在同一个SpearImageView上调用setImageByUri()方法显示了两次，但是这两次显示的时候SpearImageView的宽高是不一样的，结果就是第一次的显示请求继续执行，第二次的显示请求被拒绝了。现在去掉过滤功能后统一都交给了Spear处理，结果会是第一次的显示请求被取消，第二次的显示请求继续执行。
+>* ``修复``. 取消了在setImageFromUri()方法中的过滤请求功能，因为这里只能根据URI过滤。例如：同一个URI在同一个SpearImageView上调用setImageFromUri()方法显示了两次，但是这两次显示的时候SpearImageView的宽高是不一样的，结果就是第一次的显示请求继续执行，第二次的显示请求被拒绝了。现在去掉过滤功能后统一都交给了Spear处理，结果会是第一次的显示请求被取消，第二次的显示请求继续执行。
 >* ``新增``. 新增在图片表面显示进度的功能，你只需调用setEnableShowProgress(boolean)方法开启即可
 >* ``优化``. debug开关不再由Spear.isDebug()控制，而是在SpearImageView中新增了一个debugMode参数来控制
 >* ``新增``. 新增类似MaterialDesign的点击涟漪效果。你只需注册点击事件或调用setClickable(true)，然后调用setEnableClickRipple(true)即可
->* ``修复``. 修复了使用SpearImageView时设置了DisplayOptions、DisplayListener等参数，但最终没有通过setImageBy***()方法显示图片而是通过Spear.with(context).display(imageUrl, spearImageView)显示图片最终导致DisplayOptions、DisplayListener等参数不起作用的BUG
+>* ``修复``. 修复了使用SpearImageView时设置了DisplayOptions、DisplayListener等参数，但最终没有通过setImageFrom***()方法显示图片而是通过Spear.with(context).display(imageUrl, spearImageView)显示图片最终导致DisplayOptions、DisplayListener等参数不起作用的BUG
+>* ``修改``. setImageBy***()系列方法，改名为setImageFrom***()
 
 **Download**
 >* ``优化``. 优化HttpClientImageDownloader，读取数据的时候出现异常或取消的时候主动关闭输入流，避免堵塞连接池，造成ConnectionPoolTimeoutException异常
