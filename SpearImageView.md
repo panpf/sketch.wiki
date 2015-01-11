@@ -3,7 +3,7 @@ SpearImageView是用来代替ImageView的
 **如果你的APP需要兼容Android2.3及以下，那么你必须要使用SpearImageView才能保证顺利回收Bitmap**
 
 SpearImageView有以下特点：
->* 使用setImageBy**系列方法显示图片更方便
+>* 使用setImageFrom**系列方法显示图片更方便
 >* 支持显示下载进度
 >* 支持点击脉波效果
 >* 支持调试模式，能方便的看出当前图片来自哪里
@@ -118,28 +118,28 @@ spearImageView.setDebugMode(true);
 ####5. 最后设置图片uri
 ```java
 // from http or https
-spearImageView.setImageByUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
+spearImageView.setImageFromUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
 
 // from local file
-spearImageView.setImageByUri("file:///mnt/sfs.png");
+spearImageView.setImageFromUri("file:///mnt/sfs.png");
 // or
-spearImageView.setImageByFile(new File("/mnt/sfs.png"));
+spearImageView.setImageFromFile(new File("/mnt/sfs.png"));
         
 // from content provider
-spearImageView.setImageByUri("content://media/external/audio/albumart/13");
+spearImageView.setImageFromUri("content://media/external/audio/albumart/13");
 // or
 Uri uri = ...;
-spearImageView.setImageByContent(uri);
+spearImageView.setImageFromContent(uri);
         
 // from drawable resource
-spearImageView.setImageByUri("drawable://"+R.drawable.ic_launcher);
+spearImageView.setImageFromUri("drawable://"+R.drawable.ic_launcher);
 // or
-spearImageView.setImageByResource(R.drawable.ic_launcher);
+spearImageView.setImageFromResource(R.drawable.ic_launcher);
         
 // from assets
-spearImageView.setImageByUri("assets://test.png");
+spearImageView.setImageFromUri("assets://test.png");
 // or
-spearImageView.setImageByAssets("test.png");
+spearImageView.setImageFromAssets("test.png");
 ```
 
 #####使用共用DisplayOptions的时候单独设置个别参数
