@@ -67,5 +67,5 @@ spearImageView.setProgressListener(new ProgressListener() {
 
     }
 });
-spearImageView.setImageByUri("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
+spearImageView.setImageFromUri("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
 ```
