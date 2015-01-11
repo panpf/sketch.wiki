@@ -10,8 +10,8 @@ ImageDisplayer是最后用来显示图片的，你可以通过ImageDisplayer实�
 `默认的是DefaultImageDisplayer`
 
 `注意：`
-    >* 在使用TransitionDrawable的时候，当两张图片的比例不一致，TransitionDrawable会依照尺寸比较大的图片强行将另一张图片拉伸，这样最终显示出来的效果就是变形的。
-    >* 但是你在使用TransitionImageDisplayer的时候则无需担心此问题，因为当Spear发现你使用的是TransitionImageDisplayer，就会依照ImageView的layout size对loadingDrawable和最终的图片进行裁剪，以保证两者的比例都跟ImageView的layout size一样，这样就不会变形了
+>* 在使用TransitionDrawable的时候，当两张图片的比例不一致，TransitionDrawable会依照尺寸比较大的图片强行将另一张图片拉伸，这样最终显示出来的效果就是变形的。
+>* 但是你在使用TransitionImageDisplayer的时候则无需担心此问题，因为当Spear发现你使用的是TransitionImageDisplayer，就会依照ImageView的layout size对loadingDrawable和最终的图片进行裁剪，以保证两者的比例都跟ImageView的layout size一样，这样就不会变形了
 
 ###自定义ImageDisplayer
 自定义ImageDisplayer时有以下几点需要注意：
