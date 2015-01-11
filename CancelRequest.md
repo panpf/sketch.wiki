@@ -8,7 +8,7 @@ Spear会帮你自动处理取消请求，因此你不必刻意关注怎么去取
 
 方法1：
 
-在执行fire()或SpearImageView.setImageBy***()方法之后你会得到一个RequestFuture，你可以通过RequestFuture查看请求是否结束会或取消请求
+在执行fire()或SpearImageView.setImageFrom***()方法之后你会得到一个RequestFuture，你可以通过RequestFuture查看请求是否结束会或取消请求
 
 方法2：
 
