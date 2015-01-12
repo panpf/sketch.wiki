@@ -12,6 +12,7 @@
 >* ``优化``. 优化HttpClientImageDownloader，读取数据的时候出现异常或取消的时候主动关闭输入流，避免堵塞连接池，造成ConnectionPoolTimeoutException异常
 >* ``修改``. 默认下载器改为HttpUrlConnectionImageDownloader.java，而HttpClientImageDownloader则作为备选
 >* ``修改``. ImageDownloader.setTimeout()改名为setConnectTimeout()
+>* ``优化``. 优化下载的实现，使其更稳定
 
 **Cache**
 >* ``删除``. 删除SoftReferenceMemoryCache.java
