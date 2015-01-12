@@ -97,7 +97,6 @@ display()与load()、download()的区别
 |属性|download()|load()|display()|
 |:--|:--|:--|:--|
 |enableDiskCache|true|true|true|
-|diskCacheTimeout|0|0|0|
 |maxsize|-|屏幕的1.5倍|ImageView的layout size 或屏幕的1.5倍|
 |resize|-|null|null|
 |imageProcessor|-|null|null|
