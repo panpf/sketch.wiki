@@ -19,16 +19,14 @@ displayHelper.loadingDrawable(R.drawable.image_loading)
 .disableDiskCache()
 // 禁用内存缓存
 .disableMemoryCache()
-// 设置磁盘缓存有效期为60秒
-.diskCacheTimeout(60 * 1000)
 // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认为当前屏幕的1.5倍
 .maxsize(1000, 800)
-// 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪
+// 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪。resize()和resizeByImageViewLayoutSize()二选一
 .resize(300, 300)
-// 使用ImageView的layout size裁剪图片
+// 使用ImageView的layout size裁剪图片。resize()和resizeByImageViewLayoutSize()二选一
 .resizeByImageViewLayoutSize()
 // 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片，如果你使用了OriginalFadeInImageDisplayer那么就会自动开启resizeByImageViewLayoutSize()
-.displayer(new OriginalFadeInImageDisplayer())
+.displayer(new TransitionImageDisplayer())
 // 设置图片处理器
 .processor(new CircleImageProcessor())
 // 设置图片显示模式，在使用ImageProcessor创建新图片的时候会用到此参数，默认为ImageView的ScaleType
