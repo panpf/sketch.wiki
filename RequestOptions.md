@@ -21,16 +21,14 @@ DisplayOptions displayOptions = new DisplayOptions(getBaseContext())
     .disableDiskCache() 
     // 禁用内存缓存
     .disableMemoryCache()   
-    // 设置磁盘缓存有效期，单位毫秒，默认为0（永久有效）
-    .diskCacheTimeout(60 * 1000) 
     // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认为当前屏幕的1.5倍
     .maxsize(1000, 800) 
-    // 裁剪图片，将原始图片加载到内存中之后会使用ImageProcessor根据原始图片创建一张新的300x300的图片
+    // 裁剪图片，将原始图片加载到内存中之后会使用ImageProcessor根据原始图片创建一张新的300x300的图片。resize()和resizeByImageViewLayoutSize()二选一
     .resize(300, 300)   
-    // 使用ImageView的layout size裁剪图片
+    // 使用ImageView的layout size裁剪图片。resize()和resizeByImageViewLayoutSize()二选一
     .resizeByImageViewLayoutSize()
     // 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片
-    .displayer(new OriginalFadeInImageDisplayer())  
+    .displayer(new TransitionImageDisplayer())  
     // 设置图片处理器
     .processor(new CircleImageProcessor())  
     // 设置图片显示模式，在使用ImageProcessor创建新图片的时候会用到此参数，默认为ImageView的ScaleType
@@ -112,16 +110,15 @@ public class MyApplication extends Application {
         Spear.putOptions(
             DisplayOptionsType.GRID_VIEW, 
             new DisplayOptions(getBaseContext())
-                .loadingDrawable(R.drawable.image_loading, true)
-                .loadFailedDrawable(R.drawable.image_load_fail, true)
-                .displayer(new OriginalFadeInImageDisplayer())
-                .processor(new CutImageProcessor())
+                .loadingDrawable(R.drawable.image_loading)
+                .loadFailDrawable(R.drawable.image_load_fail)
+                .displayer(new TransitonImageDisplayer())
         );
         
         Spear.putOptions(
             DisplayOptionsType.VIEW_PAGER, 
             new DisplayOptions(getBaseContext())
-                .loadFailedDrawable(R.drawable.image_load_fail, true)
+                .loadFailDrawable(R.drawable.image_load_fail)
                 .displayer(new Zoom InImageDisplayer(new OvershootInterpolator()))
                 .processor(new ReflectionImageProcessor())
         );
@@ -129,8 +126,8 @@ public class MyApplication extends Application {
         Spear.putOptions(
             DisplayOptionsType.LIST_VIEW, 
             new DisplayOptions(getBaseContext())
-                .loadingDrawable(R.drawable.image_loading, true)
-                .loadFailedDrawable(R.drawable.image_load_fail, true)
+                .loadingDrawable(R.drawable.image_loading)
+                .loadFailDrawable(R.drawable.image_load_fail)
                 .displayer(new ZoomOutImageDisplayer(new OvershootInterpolator()))
                 .processor(new CircleImageProcessor())
         );
@@ -138,8 +135,8 @@ public class MyApplication extends Application {
         Spear.putOptions(
             DisplayOptionsType.GALLERY, 
             new DisplayOptions(getBaseContext())
-                .loadingDrawable(R.drawable.image_loading, true)
-                .loadFailedDrawable(R.drawable.image_load_fail, true)
+                .loadingDrawable(R.drawable.image_loading)
+                .loadFailDrawable(R.drawable.image_load_fail)
                 .processor(new RoundedCornerImageProcessor())
         );
     }
