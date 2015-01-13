@@ -22,7 +22,10 @@ Spear is an image loader for Android, the purpose is to help the developers to r
 
 ## Sample App
 >* [Get it on Google Play](https://play.google.com/store/apps/details?id=me.xiaoapn.android.imageloader)
->* [Download APK](https://github.com/xiaopansky/Spear/raw/master/releases/SpearSample-2.4.1.apk)
+>* [Download APK](https://github.com/xiaopansky/Spear/raw/master/releases/SpearSample-2.5.0.apk)
+
+扫描二维码下载示例APP
+![SampleApp](https://github.com/xiaopansky/Spear/raw/master/releases/sample_apk_download_url.jpg)
 
 ##Usage guide
 
@@ -127,8 +130,8 @@ display()与load()、download()的区别
 >* [暂停加载新图片，进一步提升列表流畅度](https://github.com/xiaopansky/Spear/wiki/pause-or-resume-spear)
 
 ###Downloads
->* [spear-1.2.0.jar](https://github.com/xiaopansky/Spear/raw/master/releases/spear-1.2.0.jar)
->* [spear-1.2.0-sources.zip](https://github.com/xiaopansky/Spear/raw/master/releases/spear-1.2.0-sources.zip)
+>* [spear-1.3.0.jar](https://github.com/xiaopansky/Spear/raw/master/releases/spear-1.3.0.jar)
+>* [spear-1.3.0-sources.zip](https://github.com/xiaopansky/Spear/raw/master/releases/spear-1.3.0-sources.zip)
 
 ##Change log
 ###1.3.0
@@ -145,6 +148,7 @@ display()与load()、download()的区别
 >* ``优化``. 优化HttpClientImageDownloader，读取数据的时候出现异常或取消的时候主动关闭输入流，避免堵塞连接池，造成ConnectionPoolTimeoutException异常
 >* ``修改``. 默认下载器改为HttpUrlConnectionImageDownloader.java，而HttpClientImageDownloader则作为备选
 >* ``修改``. ImageDownloader.setTimeout()改名为setConnectTimeout()
+>* ``优化``. 优化下载的实现，使其更稳定
 
 **Cache**
 >* ``删除``. 删除SoftReferenceMemoryCache.java
@@ -152,6 +156,7 @@ display()与load()、download()的区别
 >* ``优化``. 调整LruDiskCache的默认保留空间为100M
 >* ``新增``. LruDiskCache增加maxsize功能
 >* ``修复``. 修复在2.3及以下缓存RecyclingBitmapDrawable的时候忘记添加计数导致Bitmap被提前回收而引发崩溃的BUG
+>* ``删除``. 去掉了diskCacheTimeout功能，事实证明这个功能没多大用处，并且还影响了当容量不足时清理文件的功能
 
 **Decode**
 >* ``优化``. 优化了默认的inSampleSize的计算方法，增加了限制图片像素数超过目标尺寸像素的两倍，这样可以有效防止那些一边特小一边特大的图片，以特大的姿态被加载到内存中
