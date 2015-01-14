@@ -111,7 +111,7 @@ spearImageView.setDebugMode(true);
 >* 黄色表示是从本地加载的（含本地图片和本地缓存图片）
 >* 红色表示是刚刚从网络读取的
 
-![sample](https://github.com/xiaopansky/Spear/raw/master/docs/sample_debug_mode.jpeg)
+![sample](https://github.com/xiaopansky/Spear/raw/master/docs/sampe_debug_mode.jpeg)
 
 ####5. 最后设置图片uri
 ```java
@@ -119,7 +119,7 @@ spearImageView.setDebugMode(true);
 spearImageView.setImageFromUri("http://www.huabian.com/uploadfile/2013/1222/20131222054754556.jpg");
 
 // from local file
-spearImageView.setImageFromUri("file:///mnt/sfs.png");
+spearImageView.setImageFromUri("/mnt/sfs.png");
 // or
 spearImageView.setImageFromFile(new File("/mnt/sfs.png"));
         
