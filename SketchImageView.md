@@ -1,45 +1,70 @@
-SpearImageView是用来代替ImageView的
+SketchImageView用来代替ImageView，你必须使用SketchImageView才能保证图片会被正常回收
 
-**如果你的APP需要兼容Android2.3及以下，那么你必须要使用SpearImageView才能保证顺利回收Bitmap**
-
-SpearImageView有以下特点：
->* 使用setImageFrom**系列方法显示图片更方便
+SketchImageView有以下特点：
+>* 使用displayImage**系列方法即可方便的显示各种图片
 >* 支持显示下载进度
->* 支持点击脉波效果
->* 支持调试模式，能方便的看出当前图片来自哪里
+>* 支持按下涟漪效果，长按的时候会显示类似Android 5.0的涟漪效果
+>* 支持显示图片来源，能方便的看出当前图片来自内存还是本地缓存还是刚从网络下载的
+>* 支持显示GIF图标，当显示的是GIF图的时候支持在右下角显示一个给定的标识图，用于提醒用户这是一张GIF图片
+>* 支持当显示失败的时候点击重新显示图片
+>* 支持当暂停下载的时候点击显示图片
+>* onDetachedFromWindow的时候主动释放图片以及取消请求
 >* 兼容RecyclerView
 
-`总之强烈建议使用SpearImageView`
-
-####1. 拿到SpearImageView
+示例：
 ```java
-SpearImageView spearImageView = ...;
+SketchImageView sketchImageView = ...;
+
+// display from image network
+sketchImageView.displayImage("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
+
+// display image from SDCard
+sketchImageView.displayImage("/sdcard/sample.png");
+
+// display apk icon from SDCard
+sketchImageView.displayImage("/sdcard/google_play.apk");
+
+// display resource drawable
+sketchImageView.displayResourceImage(R.drawable.sample);
+
+// display image from asset 
+sketchImageView.displayAssetImage("sample.jpg");
+
+// display image from URI
+Uri uri = ...;
+sketchImageView.displayURIImage(uri);
 ```
 
-####2. 设置相关参数
+####设置相关参数
 ```java
-DisplayOptions displayOptions = new DisplayOptions(context);
+DisplayOptions displayOptions = new DisplayOptions();
 // 设置正在加载的时候显示的图片
-displayOptions.loadingDrawable(R.drawable.image_loading)
-    // 设置当加载失败的时候显示的图片
-    .loadFailDrawable(R.drawable.image_load_fail)
-    // 禁用磁盘缓存
-    .disableDiskCache()
-    // 禁用内存缓存
-    .disableMemoryCache()
-    // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认为当前屏幕的1.5倍
-    .maxsize(1000, 800)
-    // 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪。resize()和resizeByImageViewLayoutSize()二选一
-    .resize(300, 300)
-    // 使用ImageView的layout size裁剪图片。resize()和resizeByImageViewLayoutSize()二选一
-    .resizeByImageViewLayoutSize()
-    // 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片，如果你使用了OriginalFadeInImageDisplayer那么就会自动开启resizeByImageViewLayoutSize()
-    .displayer(new TransitionImageDisplayer())
-    // 设置图片处理器
-    .processor(new CircleImageProcessor())
-    // 设置图片显示模式，在使用ImageProcessor创建新图片的时候会用到此参数，默认为ImageView的ScaleType
-    .scaleType(ImageView.ScaleType.FIT_START);
-spearImageView.setDisplayOptions(displayOptions);
+displayOptions.setLoadingImage(R.drawable.image_loading);
+// 设置当加载失败的时候显示的图片
+displayOptions.setFailureImage(R.drawable.image_load_fail);
+// 设置当暂停下载的时候显示的图片
+displayOptions.setPauseDownloadImage(R.drawable.image_load_fail);
+// 禁用磁盘缓存
+displayOptions.setEnableDiskCache(false);
+// 禁用内存缓存
+displayOptions.setEnableMemoryCache(false);
+// 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认会先尝试用SketchImageView的layout size作为maxSize，否则会用当前屏幕宽高的1.5倍作为maxSize
+displayOptions.setMaxSize(1000, 1000);
+// 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪。当图片加载到内存之后的尺寸小于resize的时候，如果两者比例一样就不裁剪了直接返回，否则以实际宽高为基准，调整实际图片的比例同resize保持一致
+displayOptions.setResize(300, 300);
+// 使用SketchImageView的layout size作为resize
+displayOptions.setResizeByImageViewLayoutSize();
+// 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片。如果你使用了TransitionImageDisplayer并且SketchImageView的layout size是固定的并且ScaleType是CENTER_CROP的话，就会自动使用FixedSizeBitmapDrawable的FixesSize功能，让占位图和实际图片的比例保持一致，这样可以保证最终显示效果不变形
+displayOptions.setImageDisplayer(new TransitionImageDisplayer());
+// 设置图片处理器
+displayOptions.setImageProcessor(new CircleImageProcessor());
+// 设置使用BitmapFactory解码GIF图
+displayOptions.setDecodeGifImage(false);
+// 尝试返回低质量的图片
+displayOptions.setImagesOfLowQuality(true);
+    
+SketchImageView sketchImageView = ...;    
+sketchImageView.setDisplayOptions(displayOptions);
 ```
 
 ####3. 监听过程
