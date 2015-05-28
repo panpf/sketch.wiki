@@ -140,7 +140,7 @@ sketchImageView.setShowFromFlag(true);
 >* 黄色表示是从本地缓存加载的；
 >* 红色表示是刚刚从网络读下载的。
 
-![sample](https://github.com/xiaopansky/Spear/raw/master/docs/sampe_debug_mode.jpeg)
+![sample](https://github.com/xiaopansky/Sketch/raw/master/docs/sampe_debug_mode.jpeg)
 
 #### 8. 最后调用display***Image()系列方法显示图片
 ```java
