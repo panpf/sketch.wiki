@@ -1,4 +1,4 @@
-###SketchImageView
+###简介
 SketchImageView用来代替ImageView，你必须使用SketchImageView才能保证图片会被正常回收
 
 SketchImageView有以下特点：
@@ -30,7 +30,6 @@ SketchImageView sketchImageView = (SketchImageView) findVieById(R.id.image_head)
 ```
 
 #### 3. 设置显示参数
-当然你还可以设置一些参数，如下：
 ```java
 DisplayOptions displayOptions = new DisplayOptions();
 // 设置正在加载的时候显示的图片
@@ -72,7 +71,6 @@ sketchImageView.getDisplayOptions().setDecodeGifImage(true);
 这是因为每个SketchImageView都有一个私有的DisplayOptions，你调用setDisplayOptions()方法设置一个DisplayOptions的时候，实际上是拷贝属性到私有的DisplayOptions中，调用getDisplayOptions()方法返回的是私有的DisplayOptions
 
 ####  4.设置监听显示过程
-你还可以监听显示的过程：
 ```java
 sketchImageView.setDisplayListener(new DisplayListener() {
     @Override
@@ -98,7 +96,6 @@ sketchImageView.setDisplayListener(new DisplayListener() {
 ```
 
 ####4. 设置监听下载进度
-除了监听过程之外，你还可以监听下载进度：
 ```java
 sketchImageView.setProgressListener(new ProgressListener() {
     @Override
