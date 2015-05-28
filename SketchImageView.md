@@ -2,7 +2,7 @@
 SketchImageView用来代替ImageView，你必须使用SketchImageView才能保证图片会被正常回收
 
 SketchImageView有以下特点：
->* 使用displayImage**系列方法即可方便的显示各种图片
+>* 使用display***Image()系列方法即可方便的显示各种图片
 >* 支持显示下载进度
 >* 支持显示按下状态，长按的时候还会显示类似Android 5.0的涟漪效果
 >* 支持显示图片来源，能方便的看出当前图片来自内存还是本地缓存还是刚从网络下载的
