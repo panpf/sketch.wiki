@@ -1,4 +1,4 @@
-inSampleSize是用来减小读到内存中的图片的尺寸，非常重要，默认的实现是DefaultImageSizeCalculator.calculateInSampleSize(int, int, int, int)方法，其实现规则是：
+inSampleSize是用来减小读到内存中的图片的尺寸，非常重要，默认的实现是DefaultImageSizeCalculator.calculateInSampleSize(int, int, int, int)方法
 ```java
 @Override
 public int calculateInSampleSize(int outWidth, int outHeight, int targetWidth, int targetHeight) {
@@ -33,7 +33,7 @@ public int calculateInSampleSize(int outWidth, int outHeight, int targetWidth, i
 }
 ```
 
-详解：
+其实现规则是：
 >* 如果目标尺寸的宽高都小于0，就不计算了直接返回1
 >* 如果目标尺寸的宽高都大于原图的宽高，就不计算了直接返回1
 >* 然后开始每次乘以2计算inSampleSize，直到应用inSampleSize后原图的宽或高小于目标尺寸的宽或高即可
