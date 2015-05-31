@@ -29,7 +29,7 @@ res/layout/item_user.xml
 SketchImageView sketchImageView = (SketchImageView) findVieById(R.id.image_head);
 ```
 
-#### 3. 设置显示参数
+#### 3. 设置显示参数（可选）
 ```java
 DisplayOptions displayOptions = new DisplayOptions();
 // 设置正在加载的时候显示的图片
@@ -39,15 +39,17 @@ displayOptions.setFailureImage(R.drawable.image_load_fail);
 // 设置当暂停下载的时候显示的图片
 displayOptions.setPauseDownloadImage(R.drawable.image_load_fail);
 // 禁用磁盘缓存
-displayOptions.setEnableDiskCache(false);
+displayOptions.setCacheInDisk(false);
 // 禁用内存缓存
-displayOptions.setEnableMemoryCache(false);
+displayOptions.setCacheInMemory(false);
 // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认会先尝试用SketchImageView的layout size作为maxSize，否则会用当前屏幕宽高的1.5倍作为maxSize
 displayOptions.setMaxSize(1000, 1000);
-// 裁剪图片，将原始图片加载到内存中之后会根据resize进行裁剪。当图片加载到内存之后的尺寸小于resize的时候，如果两者比例一样就不裁剪了直接返回，否则以实际宽高为基准，调整实际图片的比例同resize保持一致
+// 裁剪图片，将原始图片加载到内存中之后根据resize进行裁剪。裁剪的原则就是最终返回的图片的比例一定是跟resize一样的，但尺寸不一定会等于resi，也有可能小于resize
 displayOptions.setResize(300, 300);
-// 使用SketchImageView的layout size作为resize
-displayOptions.setResizeByImageViewLayoutSize();
+// 使用SketchImageView的layout size作为resize，和setResize只能二选一
+displayOptions.setResizeByFixedSize(true);
+// 强制使经过resize返回的图片同resize的尺寸一致
+displayOptions.setForceUseResize(true);
 // 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片。如果你使用了TransitionImageDisplayer并且SketchImageView的layout size是固定的并且ScaleType是CENTER_CROP的话，就会自动使用FixedSizeBitmapDrawable的FixesSize功能，让占位图和实际图片的比例保持一致，这样可以保证最终显示效果不变形
 displayOptions.setImageDisplayer(new TransitionImageDisplayer());
 // 设置图片处理器
@@ -55,7 +57,7 @@ displayOptions.setImageProcessor(new CircleImageProcessor());
 // 设置使用BitmapFactory解码GIF图，通常在列表中不需要显示GIF图，只需要显示第一帧即可，使用BitmapFactory即可满足这样的需求
 displayOptions.setDecodeGifImage(false);
 // 尝试返回低质量的图片
-displayOptions.setImagesOfLowQuality(true);
+displayOptions.setLowQualityImage(true);
     
 SketchImageView sketchImageView = ...;    
 sketchImageView.setDisplayOptions(displayOptions);
@@ -65,12 +67,12 @@ Sketch提供了对多个DisplayOptions的存储和管理，你可以定义一个
 
 另外在使用共用DisplayOptions的时候如果你还需要修改个别参数，但又不想影响共用的DisplayOptions的话，你可以在setDisplayOptions(Enum<?>)后直接调用getDisplayOptions()方法获取DisplayOptions然后直接设置相关属性即可，如下：
 ```java
-sketchImageView.setDisplayOptions(OptoinsType.HEAD);
+sketchImageView.setDisplayOptions(OptionsType.HEAD);
 sketchImageView.getDisplayOptions().setDecodeGifImage(true);
 ```
-这是因为每个SketchImageView都有一个私有的DisplayOptions，你调用setDisplayOptions()方法设置一个DisplayOptions的时候，实际上是拷贝属性到私有的DisplayOptions中，调用getDisplayOptions()方法返回的是私有的DisplayOptions
+这是因为每个SketchImageView都有一个私有的DisplayOptions，你调用setDisplayOptions()方法设置一个DisplayOptions的时候，实际上是拷贝属性到私有的DisplayOptions中，调用getDisplayOptions()方法返回的是私有的DisplayOptions，这时候你怎么改都无所谓
 
-####  4.设置监听显示过程
+####  4.设置监听显示过程（可选）
 ```java
 sketchImageView.setDisplayListener(new DisplayListener() {
     @Override
@@ -95,7 +97,7 @@ sketchImageView.setDisplayListener(new DisplayListener() {
 });
 ```
 
-####4. 设置监听下载进度
+####4. 设置监听下载进度（可选）
 ```java
 sketchImageView.setProgressListener(new ProgressListener() {
     @Override
@@ -105,13 +107,15 @@ sketchImageView.setProgressListener(new ProgressListener() {
     }
 });
 ```
-另外SketchImageView提供了一个简易版的显示进度的功能，你只需调用如下代码开启即可
+
+####5.设置显示下载进度（可选）
+SketchImageView提供了一个简易版的显示进度的功能，你只需调用如下代码开启即可
 ```java
 sketchImageView.setShowDownloadProgress(true);
 ```
 使用此功能的好处是你无需在SketchImageView的上面再放一个ProgressBar，可减少View对象的数量，特别是对于有多张图片的时候，效果十分明显。
 
-####5. 设置显示按下状态
+####6. 设置显示按下状态（可选）
 SketchImageView支持点击的时候在图片上面显示一层黑色半透明层，表示按下状态，长按的时候还会有类似Android5.0的涟漪效果
 ```java
 // 你需要先开启点击事件
@@ -122,14 +126,40 @@ sketchImageView.setShowPressedStatus(true);
 ```
 开启按下状态后你就不需要再在SketchImageView的上方放一个View来模拟这种效果了，这样就减少的View的数量，特别是对于有多张图片的时候，效果十分明显。
 
-#### 6.设置GIF图标识
+####7.设置ImageShape（可选）
+下载进度和按下状态默认是矩形的，如果你使用了CircleImageProcessor将图片处理成了圆形的，那么这时候按下的时候效果会是这样的
+没按下时是这样的：
+![image_shape1](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape1.png)
+
+按下时是这样的：
+![image_shape2](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape2.png)
+
+这样当然不行了，ImageShape就是来解决这个问题的，你可以执行如下代码设置ImageShape为圆形的
+```java
+sketchImageView.setImageShape(SketchImageView.ImageShape.CIRCLE);
+```
+这时候按下后效果是这样的：
+![image_shape3](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape3.png)
+
+可能有同学会说为什么不用ClipPath实现这个效果呢？这样也不用裁剪图片了，省事。经实际测试后发现ClipPath会有明显的锯齿，效果很不好，并且部分机型硬件加速还不支持ClipPath。
+
+另外当你需要将图片处理成圆角的时候会比较麻烦一些。这是因为当一个列表内图片的尺寸不一致并且ImageView的ScaleType又是CNTER_CROP或FIT_CENTER的时候会放大或缩小图片，那么图片的圆角也会随之放大或缩小，最终的效果就是不同尺寸的图片的圆角大小不一样，效果比较难看。Sketch的解决办法就是使用resizeByFixedSize属性加forceUseResize属性让最终返回的图片的尺寸都一样，如下：
+```java
+new DisplayOptions()
+	...                
+	.setResizeByFixedSize(true)
+	.setForceUseResize(true);
+```
+resizeByFixedSize意思就是使用ImageView的layout size作为resize，然后加上forceUseResize属性让最终返回的图片的尺寸一定是resize
+
+#### 8.设置GIF图标识（可选）
 Sketch支持解码GIF图，因此SketchImageView在发现显示的是GIF图的时候可以在SketchImageView的右下角显示一个图标，以告诉用户这是一张GIF图，如下：
 ```java
 sketchImageView.setGifFlagDrawable(R.drawable.ic_gif);
 ```
 ![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/ic_gif.png)
 
-####7. 设置显示图片来源
+####9. 设置显示图片来源（可选）
 SketchImageView还支持显示图片来源，如下：
 ```
 sketchImageView.setShowFromFlag(true);
@@ -142,7 +172,7 @@ sketchImageView.setShowFromFlag(true);
 
 ![sample](https://github.com/xiaopansky/Sketch/raw/master/docs/sampe_debug_mode.jpeg)
 
-#### 8. 最后调用display***Image()系列方法显示图片
+#### 10. 最后调用display***Image()系列方法显示图片
 ```java
 // display from image network
 sketchImageView.displayImage("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
