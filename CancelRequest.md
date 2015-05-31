@@ -1,6 +1,6 @@
 Sketch会自动取消请求，因此你不必刻意关注怎么去取消一个请求，或者该在什么时候去取消一个请求
 
-####Spear会在什么时候自动取消请求？
+####Sketch会在什么时候自动取消请求？
 >* SketchImageView重用的时候会自动取消之前的请求
 >* 当SketchImageView在onDetachedFromWindow的时候也会自动取消请求
 
