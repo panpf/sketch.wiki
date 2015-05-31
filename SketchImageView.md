@@ -143,7 +143,7 @@ sketchImageView.setImageShape(SketchImageView.ImageShape.CIRCLE);
 
 可能有同学会说为什么不用ClipPath实现这个效果呢？这样也不用裁剪图片了，省事。经实际测试后发现ClipPath会有明显的锯齿，效果很不好，并且部分机型硬件加速还不支持ClipPath。
 
-另外当你需要将图片处理成圆角的时候会比较麻烦一些。这是因为当一个列表内图片的尺寸不一致并且ImageView的ScaleType又是CNTER_CROP或FIT_CENTER的时候会放大或缩小图片，那么图片的圆角也会随之放大或缩小，最终的效果就是不同尺寸的图片的圆角大小不一样，效果比较难看。Sketch的解决办法就是使用resizeByFixedSize属性加forceUseResize属性让最终返回的图片的尺寸都一样，如下：
+另外当你需要将图片处理成圆角的时候会比较麻烦一些。这是因为当一个列表内图片的尺寸不一致并且ImageView的ScaleType又是CNTER_CROP或FIT_CENTER的时候会放大或缩小图片，那么图片的圆角也会随之放大或缩小，最终的效果就是不同尺寸的图片的圆角大小不一样，效果比较难看。Sketch的解决办法就是先设置ImageView宽高为固定值，然后使用resizeByFixedSize属性加forceUseResize属性让最终返回的图片的尺寸都一样，如下：
 ```java
 new DisplayOptions()
 	...                
