@@ -1,19 +1,26 @@
-ImageProcessor是用来在ImageDecoder解码完图片之后在对图片进行处理的，因此你可以利用ImageProcessor将图片处理成任何你想要的效果。
+####详解
+ImageProcessor是用来在ImageDecoder解码完图片之后在对图片进行处理的，目前内置了以下四种ImageProcessor：
+>* DefaultImageProcessor：默认的图片处理器，主要用来根据resize调整图片尺寸
+>* CircleImageProcessor：可以将图片处理成圆形的，同时也会根据resize调整图片尺寸；
+>* ReflectionImageProcessor：可以将图片处理成倒影效果的，同时也会根据resize调整图片尺寸；
+>* RoundedCornerImageProcessor：可以将图片处理成圆角的，同时也会根据resize调整图片尺寸；
+>* GaussianBlurImageProcessor：可以对图片进行高斯模糊处理，同时也会根据resize调整图片尺寸。
 
-Spear内置了三种ImageProcessor：
->* CircleImageProcessor：圆形图片处理器，除了裁剪功能之外还会将图片处理成圆形的；
->* ReflectionImageProcessor：倒影图片处理器，除了裁剪功能之外还会将图片处理成倒影效果的。另外倒影的高度以及倒影的距离都可以通过构造函数来自定义；
->* RoundedCornerImageProcessor：圆角图片处理器，除了裁剪功能之外还会将图片处理成圆角的，另外圆角的半径可以通过构造函数来自定义。
+ImageProcessor不仅会将图片处理成各种效果的还负责根据resize调整图片的尺寸，具体原则是：
+>* 保证最终返回的图片的比例同reisz一致；
+>* 如果原图尺寸大于resize，那么就以resize为最终尺寸；
+>* 如果原图尺寸小于resize，那么就以原图尺寸为准缩小resize；
+>* 如果forceUseResize为true，那么必须以resize为最终尺寸；
+>* 如果resize为null，就不必改变尺寸；
+>* 根据ScaleType选择原图片上合适的区域绘制到新图片上。
 
-`注意：`
->* 所有ImageProcessor都会使用resize作为新创建的Bitmap的尺寸，如果reszie为null，新不会改变尺寸；如果resize大于图片的尺寸，则会根据原图的尺寸适当的缩小resize，总之保证不会让新创建的图片比原图还大
-
-###自定义ImageProcessor
+####自定义
 自定义ImageProcessor有以下几点需要注意：
 
-1. 通过ImageProcessor的process()方法传进去的Bitmap在你处理完之后你无需回收它，Spear会去处理；
-2. 在处理的过程中如果你多次创建了新的Bitmap，那么你新创建的Bitmap在你用完之后一定要记得回收掉。
-3. 如果resize不为null，你一定要用resize来作为新创建的Bitmap的尺寸，然后配合ScaleType将原图绘制到新图片上，最后再加上你的效果，具体resize的处理规则你可以参考内置的几种ImageProcessor，最重要的是要保证新创建的Bitmap不能比原图大
-4. 如果ScaleType为null，那么你需要用ScaleType.FIT_CENTER来代替
+1. 通过ImageProcessor的process()方法传进去的Bitmap在你处理完之后你无需回收它，Sketch会去处理；
+2. 在处理的过程中如果你多次创建了新的Bitmap，那么你新创建的Bitmap在你用完之后一定要记得回收掉；
+3. 你需要调用sketch.getConfiguration().getResizeCalculator().calculator(bitmap.getWidth(), bitmap.getHeight(), resize.getWidth(), resize.getHeight(), resize.getScaleType(), forceUseResize)来计算新图的大小、srcRect、destRect等，然后根据返回的ResizeCalculator.Result来创建新的图片。默认的ResizeCalculator已经实现了上述的原则，因此你只需调用即可。
 
-自定义完后调用LoadOptions、DisplayOptions、LoadReuqest.Builder、DisplayRequest.Builder等类的processor(ImageProcessor processor)方法设置即可
+详情请参考[RoundedCornerImageProcessor](github.com/xiaopansky/Sketch/blob/master/library/src/main/java/me/xiaopan/sketch/process/RoundedCornerImageProcessor.java)
+
+自定义完后调用LoadOptions、DisplayOptions.setImageProcessor(ImageProcessor)方法或LoadHelper、DisplayHelper的processor(ImageProcessor)方法设置即可
