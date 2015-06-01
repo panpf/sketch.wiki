@@ -12,6 +12,7 @@ ImageDisplayer是最后用来显示图片的，目前Sketch内置了以下五种
 
 ####自定义
 你还可以自定义ImageDisplayer，用你喜欢的方式显示图片，有以下几点需要注意：
+
 1. 要先过滤一下bitmap为null以及已经回收的情况
 2. 调用startAnimation()执行动画之前要下调用clearAnimation()清理一下
 3. 尽量使用ImageDisplayer.DEFAULT_ANIMATION_DURATION作为动画持续时间
