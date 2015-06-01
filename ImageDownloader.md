@@ -1,22 +1,26 @@
+####详解
 ImageDownloader是用来下载图片的，默认的实现是HttpUrlConnectionImageDownloader
 
-###设置超时时间和重试次数
+#####相关配置：
+设置超时时间，默认为2000毫秒
 ```java
-// 设置连接超时时间为20秒
-Spear.with(context).getConfiguration().getImageDonwloader().setConnectTimeout(20 * 1000);
-
-// 设置最大重试次数为2
-Spear.with(context).getConfiguration().getImageDonwloader().setMaxRetryCount(2);
+Sketch.with(context).getConfiguration().getImageDownloader().setConnectTimeout(30 * 1000);
 ```
 
-注意：
->* 关于最大重试次数需要注意一下，默认的最大重试次数为1，意思是当首次下载失败之后只需重试一次即可。
->* 连接超时时间默认为10秒
+设置最大重试次数，默认为1，意思是只重试一次
+```java
+Sketch.with(context).getConfiguration().getImageDownloader().setMaxRetryCount(2);
+```
 
-###自定义ImageDownloader
+设置进度回调次数，默认为10，意思是整个下载过程中进度回调10次，例如第一次是10%，第二次是20%，以此类推
+```java
+Sketch.with(context).getConfiguration().getImageDownloader().setProgressCallbackNumber(20);
+```
+
+####自定义
 自定义ImageDownloader有以下几点需要注意：
 
-1. 实现根据URI加锁机制，防止重复下载，并且在download()方法中要先上锁，并且在结束的时候解锁，例如：
+1. 实现根据URI加锁机制，防止重复下载，并且在download()方法中要先上锁，在结束的时候解锁，例如：
     ```java
     @Override
     public Object download(DownloadRequest request) {
@@ -46,12 +50,13 @@ Spear.with(context).getConfiguration().getImageDonwloader().setMaxRetryCount(2);
     }
     ```
 3. 在每个关键步骤及时检查请求是否已取消
-4. 根据缓存文件是否为null，决定将数据保存到缓存文件还是内存中，并在最终返回结果的时候返回缓存文件或是字节数组
-5. 实现isDownloadingByCacheFilePath(String)方法，此方法将判断指定的缓存文件是否正在下载，因此你需要用一个Set来保存每个文件的下载状态，以保证下载过程中调用isDownloadingByCacheFilePath(String)会返回true，当然也要在下载结束后让其返回false。这样做的目的是因为在决定一个需要缓存的请求是要从本地读取缓存文件还是从网络下载的方法就是判断缓存文件是否已存在，但是如果一个文件正在下载，这时候这个缓存文件存在，但是它还没有下载完毕还不完整，所以不能用
-6. 实现重试机制，并根据maxRetryCount决定重试次数
-7. 在创建缓存文件之前要先调用request.getSpear().getConfiguration().getDiskCache().applyForSpace(long)申请空间，当返回true的时候说明申请成功，才能继续
-8. 在读取数据的时候要回调progressCallback，同时还要严格遵守progressCallbackNumber所限制的回调次数
+4. 根据isCacheInDisk()方法决定将数据保存到缓存文件还是内存中，并在最终返回结果的时候返回缓存文件或是字节数组
+5. 如果要保存到缓存文件，就要调用request.getSketch().getConfiguration().getDiskCache().generateCacheFile(String)方法来获取缓存文件
+6. 获取到缓存文件之后要调用request.getSketch().getConfiguration().getDiskCache().applyForSpace(long)申请空间，当返回true的时候说明申请成功，才能继续。这一步是为了当已缓存文件超出最大容量限制或本地空间不够用的时候删除旧的缓存文件来腾出空间
+7. 空间申请完毕之后就要创建缓存文件了，创建的时候要在原文件名称的后面加".temp"创建一个临时缓存文件，数据写完后再重命名去掉".temp"。这样做是为了防止在下载中因文件存在而被误认为本地缓存可以用而读取了一个不完整的图片
+8. 实现重试机制，并根据maxRetryCount决定重试次数
+9. 在读取数据的时候要回调progressCallback，同时还要严格遵守progressCallbackNumber所限制的回调次数
 
-详情请参考HttpClientImageDownloader
+详情请参考HttpUrlConnectionImageDownloader
 
-自定义完成之后调用Spear.with(context).getConfiguration().setImageDownloader(ImageDownloader)设置即可
+自定义完成之后调用Sketch.with(context).getConfiguration().setImageDownloader(ImageDownloader)设置即可
