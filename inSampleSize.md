@@ -40,4 +40,4 @@ public int calculateInSampleSize(int outWidth, int outHeight, int targetWidth, i
 >* 接下来开始按照总像素数进行就算inSampleSize，直到应用inSampleSize后原图的总像素数小于目标尺寸总像素数的2倍即可
 
 如果你想自定义inSampleSize的话，你只需继承DefaultImageSizeCalculator，并重写calculateInSampleSize(int, int, int, int)方法，
-然后调用Spear.with(context).getConfiguration().setImageSizeCalculator(ImageSizeCalculator)方法应用即可
+然后调用Sketch.with(context).getConfiguration().setImageSizeCalculator(ImageSizeCalculator)方法应用即可
