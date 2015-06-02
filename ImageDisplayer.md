@@ -1,4 +1,3 @@
-####详解
 ImageDisplayer是最后用来显示图片的，目前Sketch内置了以下五种ImageDisplayer：
 >* DefaultImageDisplayer： 默认的图片显示器，没有任何动画效果；
 >* ZoomInImageDisplayer：由小到大的显示图片，缩放比例是从0.5f到1.0f；
