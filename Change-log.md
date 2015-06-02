@@ -3,7 +3,7 @@
 >* ``优化``. 默认连接超时时间改为20秒
 
 **process**
->* ``修复``. 修复当遇到1:1比例的图片，但resize比例不是1:1的时候，在裁剪默认图时横向没有居中的BUG。对于所有使用CutImageProcessor.findMappingRect()计算srcRect的ImageProcessor都将得到修复
+>* ``修复``. 新增ResizeCalculator来计算resize以及srcRect、destRect
 >* ``新增``. 新增GaussianBlurImageProcessor，能够对图片进行高斯模糊并变暗处理并可自定义模糊半径
 
 **display**
@@ -27,7 +27,7 @@
 **SketchImageView**
 >* ``新增``. setDebugMode(true)方法改名为setShowFromFlag(true)
 >* ``优化``. FromFlag新增DISK_CACHE，现在就有四种了，分别是MEMORY_CACHE（绿色）、DISK_CACHE（黄色）、LOCAL（蓝色）、NETWORK（红色）
->* ``修改``. setImageFrom***()系列方法改名为display***Image()
+>* ``修改``. setImageFrom()系列方法改名为displayImage()
 >* ``新增``. 支持在暂停下载的时候通过手动点击下载当前图片，只需执行setClickDisplayOnPauseDownload(true)开启此功能即可
 >* ``新增``. 支持失败的时候手动点击重新显示图片，setClickRedisplayOnFailed(true)开启此功能即可
 >* ``修复``. 修复之前为了解决兼容RecyclerView，而取消了在onDetachedFromWindow中设置drawable为null的操作，从而导致在setImageDrawable的时候如果当前要设置的Drawable跟旧的是同一张，就会立马引用计数归零，最终导致图片被回收而引发崩溃的BUG
@@ -40,10 +40,12 @@
 >* ``新增``. 新增onDisplay()方法，现在你可以继承SketchImageView重写onDisplay()方法，在这里设置一些在getView()方法中需要反复设置的通用属性，具体可以参考示例APP中的MyImageView
 
 **Sketch**
+>* ``修改``. 改名为Sketch
+>* ``修改``. 修改包名为me.xiaopan.sketch
 >* ``修改``. "assets://"协议改为"asset://"
 >* ``修改``. "file:///test.png"类型的uri改为"/test.png"，去掉了前面的"file://"
 >* ``新增``. 支持读取APK文件的ICON，只需APK文件的路径即可，例如/sdcard/test.apk，如果需要显示已安装APP的图标的话就通过PackageManager拿到其APK文件路径即可
->* ``修改``. 去掉RequestFuture，fire()方法直接返回Request，这样就少创建一个对象了
+>* ``修改``. 去掉RequestFuture，commit()方法直接返回Request，这样就少创建一个对象了
 >* ``优化``. 优化处理流程，当请求取消的时候及时的回收bitmap
 >* ``修改``. FailureCause重命名为FailCause
 >* ``新增``. 所有请求新增RequestLevel属性，可决定请求的处理深度，MEMORY表示只从内存加载；LOCAL：表示只从内存和本地加载；NETWORK：表示最终还会从网络加载
@@ -66,7 +68,6 @@
 >* ``优化``. 取消Request之间的继承关系
 >* ``新增``. DisplayHelper支持设置缓存ID
 >* ``修改``. DrawableHolder升级为ImageHolder
->* ``修改``. 修改包名为me.xiaopan.sketch
 >* ``修改``. 不再从ImageView上解析resize，只有你调用了resizeByFixedSize()才会从ImageView上解析resize
 >* ``修改``. 当你使用了TransitionImageDisplay并且ImageView的布局尺寸是固定的以及ScaleType是CENTER_CROP的时候会自动开启FixedSizeBitmapDrawable的fixedSize功能，保证在使用TransitionDrawable显示图片的时候不会变形
 >* ``修改``. MaxSize调整为在commit的时候检查，如果为null就设置为默认的MaxSize，默认的是屏幕宽高的1.5倍
