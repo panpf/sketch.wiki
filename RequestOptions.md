@@ -9,6 +9,7 @@ RequestOptions分为以下三种
 DisplayOptions `extends` LoadOptions `extends` DownloadOptions
 
 支持属性如下（'-'代表不支持，非'-'代表支持并且默认值是什么）：
+
 |属性|DownloadOptions|LoadOptions|DisplayOptions|
 |:--|:--|:--|:--|
 |requestLevel|NET|NET|NET|
