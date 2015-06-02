@@ -1,4 +1,3 @@
-####详解
 Sketch支持对``开始``、``完成``、``失败``、``取消``以及``进度``的监听，例如：
 ```java
 SketchImageView sketchImageView = ...;
