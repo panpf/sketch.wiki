@@ -154,10 +154,13 @@ resizeByFixedSize意思就是使用ImageView的layout size作为resize，然后�
 
 #### 8.设置GIF图标识（可选）
 Sketch支持解码GIF图，因此SketchImageView在发现显示的是GIF图的时候可以在SketchImageView的右下角显示一个图标，以告诉用户这是一张GIF图，如下：
+![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/ic_gif.png)
 ```java
 sketchImageView.setGifFlagDrawable(R.drawable.ic_gif);
 ```
-![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/ic_gif.png)
+
+然后效果是这样的
+![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/gif_flag_drawable.png)
 
 ####9. 设置显示图片来源（可选）
 SketchImageView还支持显示图片来源，如下：
