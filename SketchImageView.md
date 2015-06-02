@@ -32,16 +32,8 @@ SketchImageView sketchImageView = (SketchImageView) findVieById(R.id.image_head)
 #### 3. 设置显示参数（可选）
 ```java
 DisplayOptions displayOptions = new DisplayOptions();
-// 设置正在加载的时候显示的图片
-displayOptions.setLoadingImage(R.drawable.image_loading);
-// 设置当加载失败的时候显示的图片
-displayOptions.setFailureImage(R.drawable.image_load_fail);
-// 设置当暂停下载的时候显示的图片
-displayOptions.setPauseDownloadImage(R.drawable.image_load_fail);
 // 禁用磁盘缓存
 displayOptions.setCacheInDisk(false);
-// 禁用内存缓存
-displayOptions.setCacheInMemory(false);
 // 设置最大尺寸，用来解码Bitmap时计算inSampleSize，防止加载过大的图片到内存中，默认会先尝试用SketchImageView的layout size作为maxSize，否则会用当前屏幕宽高的1.5倍作为maxSize
 displayOptions.setMaxSize(1000, 1000);
 // 裁剪图片，将原始图片加载到内存中之后根据resize进行裁剪。裁剪的原则就是最终返回的图片的比例一定是跟resize一样的，但尺寸不一定会等于resi，也有可能小于resize
@@ -50,14 +42,22 @@ displayOptions.setResize(300, 300);
 displayOptions.setResizeByFixedSize(true);
 // 强制使经过resize返回的图片同resize的尺寸一致
 displayOptions.setForceUseResize(true);
-// 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片。如果你使用了TransitionImageDisplayer并且SketchImageView的layout size是固定的并且ScaleType是CENTER_CROP的话，就会自动使用FixedSizeBitmapDrawable的FixesSize功能，让占位图和实际图片的比例保持一致，这样可以保证最终显示效果不变形
-displayOptions.setImageDisplayer(new TransitionImageDisplayer());
-// 设置图片处理器
-displayOptions.setImageProcessor(new CircleImageProcessor());
 // 设置使用BitmapFactory解码GIF图，通常在列表中不需要显示GIF图，只需要显示第一帧即可，使用BitmapFactory即可满足这样的需求
 displayOptions.setDecodeGifImage(false);
 // 尝试返回低质量的图片
 displayOptions.setLowQualityImage(true);
+// 设置图片处理器
+displayOptions.setImageProcessor(new CircleImageProcessor());
+// 禁用内存缓存
+displayOptions.setCacheInMemory(false);
+// 设置正在加载的时候显示的图片
+displayOptions.setLoadingImage(R.drawable.image_loading);
+// 设置当加载失败的时候显示的图片
+displayOptions.setFailureImage(R.drawable.image_load_fail);
+// 设置当暂停下载的时候显示的图片
+displayOptions.setPauseDownloadImage(R.drawable.image_load_fail);
+// 设置图片显示器，在最后一步会使用ImageDisplayer来显示图片。如果你使用了TransitionImageDisplayer并且SketchImageView的layout size是固定的并且ScaleType是CENTER_CROP的话，就会自动使用FixedSizeBitmapDrawable的FixesSize功能，让占位图和实际图片的比例保持一致，这样可以保证最终显示效果不变形
+displayOptions.setImageDisplayer(new TransitionImageDisplayer());
     
 SketchImageView sketchImageView = ...;    
 sketchImageView.setDisplayOptions(displayOptions);
