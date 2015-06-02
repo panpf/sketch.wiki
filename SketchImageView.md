@@ -179,7 +179,7 @@ sketchImageView.setShowFromFlag(true);
 SketchImageView还支持在显示失败时点击重新显示和暂停下载时候点击直接显示功能，如下：
 ```java
 // 开启显示失败时点击重新显示功能
-sketchImageView.setClickRedisplayOnFailed(true;
+sketchImageView.setClickRedisplayOnFailed(true);
 
 // 开启暂停下载时候点击直接显示功能
 sketchImageView.setClickDisplayOnPauseDownload(true);
