@@ -1,4 +1,3 @@
-####详解
 ImageProcessor是用来在ImageDecoder解码完图片之后在对图片进行处理的，目前内置了以下四种ImageProcessor：
 >* DefaultImageProcessor：默认的图片处理器，主要用来根据resize调整图片尺寸
 >* CircleImageProcessor：可以将图片处理成圆形的，同时也会根据resize调整图片尺寸；
