@@ -129,9 +129,11 @@ sketchImageView.setShowPressedStatus(true);
 ####7.设置ImageShape（可选）
 下载进度和按下状态默认是矩形的，如果你使用了CircleImageProcessor将图片处理成了圆形的，那么这时候按下的时候效果会是这样的
 没按下时是这样的：
+
 ![image_shape1](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape1.png)
 
 按下时是这样的：
+
 ![image_shape2](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape2.png)
 
 这样当然不行了，ImageShape就是来解决这个问题的，你可以执行如下代码设置ImageShape为圆形的
@@ -139,6 +141,7 @@ sketchImageView.setShowPressedStatus(true);
 sketchImageView.setImageShape(SketchImageView.ImageShape.CIRCLE);
 ```
 这时候按下后效果是这样的：
+
 ![image_shape3](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape3.png)
 
 可能有同学会说为什么不用ClipPath实现这个效果呢？这样也不用裁剪图片了，省事。经实际测试后发现ClipPath会有明显的锯齿，效果很不好，并且部分机型硬件加速还不支持ClipPath。
@@ -154,12 +157,15 @@ resizeByFixedSize意思就是使用ImageView的layout size作为resize，然后�
 
 #### 8.设置GIF图标识（可选）
 Sketch支持解码GIF图，因此SketchImageView在发现显示的是GIF图的时候可以在SketchImageView的右下角显示一个图标，以告诉用户这是一张GIF图，如下：
+
 ![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/ic_gif.png)
+
 ```java
 sketchImageView.setGifFlagDrawable(R.drawable.ic_gif);
 ```
 
 然后效果是这样的
+
 ![gif](https://github.com/xiaopansky/Sketch/raw/master/docs/gif_flag_drawable.png)
 
 ####9. 设置显示图片来源（可选）
