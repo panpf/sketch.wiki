@@ -1,1 +1,3 @@
 pauseDownload
+
+还可以暂停下载时点击显示
