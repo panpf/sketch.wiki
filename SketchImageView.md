@@ -175,7 +175,17 @@ sketchImageView.setShowFromFlag(true);
 
 ![sample](https://github.com/xiaopansky/Sketch/raw/master/docs/sampe_debug_mode.jpeg)
 
-#### 10. 最后调用display***Image()系列方法显示图片
+#### 10. 开启点击重新显示功能
+SketchImageView还支持在显示失败时点击重新显示和暂停下载时候点击直接显示功能，如下：
+```java
+// 开启显示失败时点击重新显示功能
+sketchImageView.setClickRedisplayOnFailed(true;
+
+// 开启暂停下载时候点击直接显示功能
+sketchImageView.setClickDisplayOnPauseDownload(true);
+```
+
+#### 11. 最后调用display***Image()系列方法显示图片
 ```java
 // display from image network
 sketchImageView.displayImage("http://b.zol-img.com.cn/desk/bizhi/image/4/1366x768/1387347695254.jpg");
