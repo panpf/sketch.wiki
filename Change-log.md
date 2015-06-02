@@ -35,7 +35,7 @@
 >* ``新增``. 增加单独的DisplayOptions，支持getDisplayOptions()后单独修改属性，进一步增强了灵活性
 >* ``新增``. 新增ImageShape属性，用来指定图片的类型，以便在绘制按下状态和下载进度的时候和图片的形状保持一致，达到最佳的显示效果
 >* ``新增``. 集成GifImageView的功能
->* ``新增``. 新增Gif角标功能。通过setShowGifFlag(boolean)方法开启并通过setGifFlagDrawable(Drawable)设置角标图片后，当发现是GIF图片就会右下角显示指定的角标图片
+>* ``新增``. 新增Gif角标功能。通过setGifFlagDrawable(Drawable)设置角标图片即可，然后当发现是GIF图片就会在右下角显示指定的角标图片
 >* ``新增``. 新增SketchImageViewInterface接口，将Sketch中用到的方法抽离出来，这样你也可以实现此接口来自定义一个SketchImageView
 >* ``新增``. 新增onDisplay()方法，现在你可以继承SketchImageView重写onDisplay()方法，在这里设置一些在getView()方法中需要反复设置的通用属性，具体可以参考示例APP中的MyImageView
 
