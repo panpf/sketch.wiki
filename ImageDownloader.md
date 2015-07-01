@@ -1,7 +1,7 @@
 ImageDownloader是用来下载图片的，默认的实现是HttpUrlConnectionImageDownloader
 
 ####相关配置：
-设置超时时间，默认为2000毫秒
+设置连接超时时间为30秒，默认为20秒
 ```java
 Sketch.with(context).getConfiguration().getImageDownloader().setConnectTimeout(30 * 1000);
 ```
