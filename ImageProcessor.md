@@ -20,6 +20,4 @@ ImageProcessor不仅会将图片处理成各种效果的还负责根据resize调
 2. 在处理的过程中如果你多次创建了新的Bitmap，那么你新创建的Bitmap在你用完之后一定要记得回收掉；
 3. 你需要调用sketch.getConfiguration().getResizeCalculator().calculator(bitmap.getWidth(), bitmap.getHeight(), resize.getWidth(), resize.getHeight(), resize.getScaleType(), forceUseResize)来计算新图的大小、srcRect、destRect等，然后根据返回的ResizeCalculator.Result来创建新的图片。默认的ResizeCalculator已经实现了上述的原则，因此你只需调用即可。
 
-详情请参考[RoundedCornerImageProcessor](github.com/xiaopansky/Sketch/blob/master/library/src/main/java/me/xiaopan/sketch/process/RoundedCornerImageProcessor.java)
-
 自定义完后调用LoadOptions、DisplayOptions.setImageProcessor(ImageProcessor)方法或LoadHelper、DisplayHelper的processor(ImageProcessor)方法设置即可
