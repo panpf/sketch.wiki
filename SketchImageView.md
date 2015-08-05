@@ -127,7 +127,8 @@ sketchImageView.setShowPressedStatus(true);
 开启按下状态后你就不需要再在SketchImageView的上方放一个View来模拟这种效果了，这样就减少的View的数量，特别是对于有多张图片的时候，效果十分明显。
 
 ####7.设置ImageShape（可选）
-下载进度和按下状态默认是矩形的，如果你使用了CircleImageProcessor将图片处理成了圆形的，那么这时候按下的时候效果会是这样的
+下载进度和按下状态默认是矩形的，如果你使用了CircleImageProcessor将图片处理成了圆形的，那么这时候
+
 没按下时是这样的：
 
 ![image_shape1](https://github.com/xiaopansky/Sketch/raw/master/docs/image_shape1.png)
