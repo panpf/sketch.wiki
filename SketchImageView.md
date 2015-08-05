@@ -176,9 +176,9 @@ sketchImageView.setShowFromFlag(true);
 ```
 开启此功能后会在SketchImageView的左上角显示一个纯色的三角形，根据三角形的颜色你就可以知道图片是从哪里来的。
 >* 绿色表示是从内存缓存中加载的；
->* 蓝色标识是本地图片；
+>* 蓝色表示是本地图片；
 >* 黄色表示是从本地缓存加载的；
->* 红色表示是刚刚从网络读下载的。
+>* 红色表示是刚刚从网络下载的。
 
 ![sample](https://github.com/xiaopansky/Sketch/raw/master/docs/sampe_debug_mode.jpeg)
 
