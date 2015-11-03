@@ -9,6 +9,12 @@ ImageDisplayer是最后用来显示图片的，目前Sketch内置了以下五种
 
 为了解决这个问题，在使用TransitionImageDisplayer的时候如果Sketch检测到SketchImageView的layout size是写死的，并且scaleType是CENTER_CROP的话就会自动对占位图和最终的图片开启fixedSize功能。开启了fixedSize功能后会修正BitmapDrawable的尺寸以及srcRect，使其同SketchImageView的layout size的比例一致，这样就可以保证在使用TransitionDrawable的时候不会变形
 
+在使用TransitionImageDisplayer的时候，有一定的限制：
+>* ImageView宽高固定的时候，如果使用了loadingImage那么ScaleType就必须是CENTER_CROP
+>* ImageView宽高未知的时候，不能使用loadingImage
+
+触犯了以上任何一条规则都将抛出运行时异常
+
 ####自定义
 你还可以自定义ImageDisplayer，用你喜欢的方式显示图片，有以下几点需要注意：
 
