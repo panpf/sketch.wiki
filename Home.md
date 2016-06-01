@@ -1,1 +1,0 @@
-请查看[README](https://github.com/xiaopansky/Sketch/blob/master/README.md)
